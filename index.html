@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Shot - Klub Strzelecki</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS (mapy) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-crosshairs"></i>
+                    Precision Shot
+                </div>
+                <div class="burger-menu" id="burgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <nav>
+                    <ul id="navMenu">
+                        <li><a href="#home"><i class="fas fa-home"></i> Strona Główna</a></li>
+                        <li><a href="#clients"><i class="fas fa-users"></i> Nasi Klienci</a></li>
+                        <li><a href="#training"><i class="fas fa-graduation-cap"></i> Szkolenia</a></li>
+                        <li><a href="#preparation"><i class="fas fa-book"></i> Kursy</a></li>
+                        <li><a href="#shooting"><i class="fas fa-bullseye"></i> Strzelectwo</a></li>
+                        <li><a href="#gallery"><i class="fas fa-images"></i> Galeria</a></li>
+                        <li><a href="#instructors"><i class="fas fa-user-tie"></i> Instruktorzy</a></li>
+                        <li><a href="#booking"><i class="fas fa-calendar-alt"></i> Rezerwacja</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Precision Shot - Klub Strzelecki</h1>
+            <p>Doświadcz dreszczyku emocji podczas strzelania z różnych rodzajów broni w bezpiecznym i kontrolowanym środowisku. Od pistoletów po karabiny i strzelby, oferujemy najlepsze doświadczenie strzeleckie dla początkujących i ekspertów.</p>
+            <a href="#booking" class="btn">
+                <i class="fas fa-calendar-check"></i> Zarezerwuj Sesję
+            </a>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="clients" id="clients">
+        <div class="container">
+            <h2 class="section-title">Nasi Cenieni Klienci i Partnerzy</h2>
+            <div class="clients-grid">
+                <div class="client-logo" data-city="all">
+                    <img src="images/clients/policja.png" alt="Policja Polska" loading="lazy">
+                </div>
+                <div class="client-logo" data-city="warsaw">
+                    <img src="images/clients/straz_miejska.png" alt="Straż Miejska Warszawa" loading="lazy">
+                </div>
+                <div class="client-logo" data-city="warsaw">
+                    <img src="images/clients/policja_warszawa.png" alt="Policja Warszawa" loading="lazy">
+                </div>
+                <div class="client-logo" data-city="all">
+                    <img src="images/clients/abw.png" alt="ABW" loading="lazy">
+                </div>
+                <div class="client-logo" data-city="all">
+                    <img src="images/clients/cba.png" alt="CBA" loading="lazy">
+                </div>
+                <div class="client-logo" data-city="gdansk">
+                    <img src="images/clients/sg.png" alt="Straż Graniczna" loading="lazy">
+                </div>
+                <div class="client-logo" data-city="gdansk">
+                    <img src="images/clients/policja_gdansk.png" alt="Policja Gdańsk" loading="lazy">
+                </div>
+                <div class="client-logo" data-city="wroclaw">
+                    <img src="images/clients/policja_wroclaw.png" alt="Policja Wrocław" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cities Selector -->
+    <section class="cities-selector">
+        <div class="container">
+            <h2>Wybierz Miasto</h2>
+            <div class="cities-buttons">
+                <button class="city-btn active" data-city="gdansk">
+                    <i class="fas fa-anchor"></i> Gdańsk
+                </button>
+                <button class="city-btn" data-city="warsaw">
+                    <i class="fas fa-building"></i> Warszawa
+                </button>
+                <button class="city-btn" data-city="wroclaw">
+                    <i class="fas fa-tree"></i> Wrocław
+                </button>
+            </div>
+            <div class="weather-info" id="weatherInfo">
+                <i class="fas fa-spinner fa-spin"></i> Ładowanie pogody...
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Training Section -->
+    <section class="training" id="training">
+        <div class="container">
+            <h2 class="section-title">Specjalne Programy Szkoleniowe</h2>
+            
+            <!-- Gdańsk Training -->
+            <div class="city-content active" id="gdansk-training">
+                <div class="training-grid">
+                    <div class="training-card">
+                        <div class="training-image">
+                            <img src="images/gdansk/sea_assault.jpg" alt="Szkolenie Szturmu Morskiego" loading="lazy">
+                        </div>
+                        <div class="training-content">
+                            <h3>Szkolenie Szturmu Morskiego</h3>
+                            <p>Specjalistyczne szkolenie z operacji szturmowych na morzu. Naucz się technik podejścia do celów od strony morza, desantu amfibijnego i zabezpieczania pozycji przybrzeżnych.</p>
+                            <div class="price-info">
+                                <span class="price">120 €</span>
+                                <span class="duration">/ sesja</span>
+                            </div>
+                            <button class="btn select-training" data-training="Szkolenie Szturmu Morskiego" data-price="120">
+                                <i class="fas fa-check"></i> Wybierz
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="training-card">
+                        <div class="training-image">
+                            <img src="images/gdansk/vessel_defense.jpg" alt="Obrona Statku" loading="lazy">
+                        </div>
+                        <div class="training-content">
+                            <h3>Obrona Statku przed Piratami</h3>
+                            <p>Naucz się taktyki obronnej do ochrony statków przed atakami piratów. Obejmuje ocenę zagrożeń, pozycje obronne i protokoły reagowania w sytuacjach awaryjnych.</p>
+                            <div class="price-info">
+                                <span class="price">150 €</span>
+                                <span class="duration">/ sesja</span>
+                            </div>
+                            <button class="btn select-training" data-training="Obrona Statku przed Piratami" data-price="150">
+                                <i class="fas fa-check"></i> Wybierz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Warsaw Training -->
+            <div class="city-content" id="warsaw-training">
+                <div class="training-grid">
+                    <div class="training-card">
+                        <div class="training-image">
+                            <img src="images/warsaw/building_assault.jpg" alt="Szturm Budynków" loading="lazy">
+                        </div>
+                        <div class="training-content">
+                            <h3>Szturm Budynków</h3>
+                            <p>Zaawansowane szkolenie z oczyszczania i zabezpieczania budynków wielopiętrowych. Naucz się technik oczyszczania pomieszczeń, taktyki na klatkach schodowych i koordynacji zespołowej.</p>
+                            <div class="price-info">
+                                <span class="price">110 €</span>
+                                <span class="duration">/ sesja</span>
+                            </div>
+                            <button class="btn select-training" data-training="Szturm Budynków" data-price="110">
+                                <i class="fas fa-check"></i> Wybierz
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="training-card">
+                        <div class="training-image">
+                            <img src="images/warsaw/building_securing.jpg" alt="Zabezpieczanie Budynków" loading="lazy">
+                        </div>
+                        <div class="training-content">
+                            <h3>Zabezpieczanie Budynków</h3>
+                            <p>Naucz się technik zabezpieczania i obrony budynków przed zagrożeniami. Obejmuje barykadowanie, pozycje obronne i kontrolę obwodu.</p>
+                            <div class="price-info">
+                                <span class="price">100 €</span>
+                                <span class="duration">/ sesja</span>
+                            </div>
+                            <button class="btn select-training" data-training="Zabezpieczanie Budynków" data-price="100">
+                                <i class="fas fa-check"></i> Wybierz
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="training-card">
+                        <div class="training-image">
+                            <img src="images/warsaw/bank_assault.jpg" alt="Szturm Banku" loading="lazy">
+                        </div>
+                        <div class="training-content">
+                            <h3>Szturm Banku z Zakładnikami</h3>
+                            <p>Wysokointensywne szkolenie z rozwiązywania sytuacji zakładniczych w środowisku bankowym. Naucz się taktyki negocjacyjnej i precyzyjnych technik szturmowych.</p>
+                            <div class="price-info">
+                                <span class="price">180 €</span>
+                                <span class="duration">/ sesja</span>
+                            </div>
+                            <button class="btn select-training" data-training="Szturm Banku z Zakładnikami" data-price="180">
+                                <i class="fas fa-check"></i> Wybierz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wrocław Training -->
+            <div class="city-content" id="wroclaw-training">
+                <div class="training-grid">
+                    <div class="training-card">
+                        <div class="training-image">
+                            <img src="images/wroclaw/sniper.jpg" alt="Kurs Snajperski" loading="lazy">
+                        </div>
+                        <div class="training-content">
+                            <h3>Kurs Snajperski dla Policji</h3>
+                            <p>Specjalistyczne szkolenie dla policyjnych snajperów. Obejmuje strzelectwo, maskowanie, techniki obserwacyjne i koordynację z zespołami szturmowymi.</p>
+                            <div class="price-info">
+                                <span class="price">200 €</span>
+                                <span class="duration">/ sesja</span>
+                            </div>
+                            <button class="btn select-training" data-training="Kurs Snajperski dla Policji" data-price="200">
+                                <i class="fas fa-check"></i> Wybierz
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="training-card">
+                        <div class="training-image">
+                            <img src="images/wroclaw/forest_combat.jpg" alt="Taktyka Walki w Lesie" loading="lazy">
+                        </div>
+                        <div class="training-content">
+                            <h3>Taktyka Walki w Lesie</h3>
+                            <p>Naucz się taktycznego przemieszczania, technik zasadzki i umiejętności przetrwania w leśnym środowisku bojowym. Niezbędne dla jednostek specjalnych.</p>
+                            <div class="price-info">
+                                <span class="price">130 €</span>
+                                <span class="duration">/ sesja</span>
+                            </div>
+                            <button class="btn select-training" data-training="Taktyka Walki w Lesie" data-price="130">
+                                <i class="fas fa-check"></i> Wybierz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preparation Courses Section -->
+    <section class="preparation" id="preparation">
+        <div class="container">
+            <h2 class="section-title">Kursy Przygotowawcze do Służby</h2>
+            
+            <div class="preparation-grid">
+                <div class="preparation-card">
+                    <div class="preparation-image">
+                        <img src="images/banner/police_training.jpg" alt="Przygotowanie do Policji" loading="lazy">
+                    </div>
+                    <div class="preparation-content">
+                        <h3>Przygotowanie do Służby w Policji</h3>
+                        <p>Kompleksowy program szkoleniowy przygotowujący kandydatów do służby w policji. Obejmuje sprawność fizyczną, szkolenie strzeleckie, wiedzę prawną i umiejętności taktyczne.</p>
+                        <div class="price-info">
+                            <span class="price">450 €</span>
+                            <span class="duration">/ kurs</span>
+                        </div>
+                        <button class="btn select-training" data-training="Przygotowanie do Służby w Policji" data-price="450">
+                            <i class="fas fa-check"></i> Wybierz
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="preparation-card">
+                    <div class="preparation-image">
+                        <img src="images/banner/military_training.jpg" alt="Przygotowanie do Armii" loading="lazy">
+                    </div>
+                    <div class="preparation-content">
+                        <h3>Przygotowanie do Służby w Armii</h3>
+                        <p>Intensywny kurs przygotowujący do służby wojskowej. Obejmuje umiejętności bojowe, techniki przetrwania, wytrzymałość fizyczną i dyscyplinę wojskową.</p>
+                        <div class="price-info">
+                            <span class="price">600 €</span>
+                            <span class="duration">/ kurs</span>
+                        </div>
+                        <button class="btn select-training" data-training="Przygotowanie do Służby w Armii" data-price="600">
+                            <i class="fas fa-check"></i> Wybierz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shooting Options -->
+    <section class="shooting-options" id="shooting">
+        <div class="container">
+            <h2 class="section-title">Opcje Strzeleckie</h2>
+            <div class="options-grid">
+                <div class="option-card">
+                    <div class="option-image">
+                        <img src="images/weapons/pistol.jpg" alt="Pistolet" loading="lazy">
+                    </div>
+                    <div class="option-content">
+                        <h3>Strzelanie z Pistoletu</h3>
+                        <p>Doświadcz precyzji pistoletów z naszym wyborem pistoletów kalibru 9mm. Idealne dla początkujących i doświadczonych strzelców.</p>
+                        <div class="price-info">
+                            <span class="price">45 €</span>
+                            <span class="duration">/ sesja</span>
+                        </div>
+                        <button class="btn select-option" data-weapon="pistol" data-price="45">
+                            <i class="fas fa-check"></i> Wybierz
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-image">
+                        <img src="images/weapons/rifle.jpg" alt="Karabinek" loading="lazy">
+                    </div>
+                    <div class="option-content">
+                        <h3>Strzelanie z Karabinu</h3>
+                        <p>Sprawdź swoją celność z naszymi wysokoprecyzyjnymi karabinami. Doświadczenie strzelania na długie dystanse z profesjonalnym przewodnictwem.</p>
+                        <div class="price-info">
+                            <span class="price">60 €</span>
+                            <span class="duration">/ sesja</span>
+                        </div>
+                        <button class="btn select-option" data-weapon="rifle" data-price="60">
+                            <i class="fas fa-check"></i> Wybierz
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-image">
+                        <img src="images/weapons/shotgun.jpg" alt="Strzelba" loading="lazy">
+                    </div>
+                    <div class="option-content">
+                        <h3>Strzelanie ze Strzelby</h3>
+                        <p>Poczuj moc strzelb na naszej strzelnicy do rzutków. Dynamiczne i ekscytujące doświadczenie.</p>
+                        <div class="price-info">
+                            <span class="price">55 €</span>
+                            <span class="duration">/ sesja</span>
+                        </div>
+                        <button class="btn select-option" data-weapon="shotgun" data-price="55">
+                            <i class="fas fa-check"></i> Wybierz
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-image">
+                        <img src="images/weapons/bow.jpg" alt="Łuk" loading="lazy">
+                    </div>
+                    <div class="option-content">
+                        <h3>Łucznictwo</h3>
+                        <p>Połącz się z tradycyjnymi sportami strzeleckimi. Łucznictwo oferuje unikalne wyzwanie i wymaga skupienia oraz precyzji.</p>
+                        <div class="price-info">
+                            <span class="price">40 €</span>
+                            <span class="duration">/ sesja</span>
+                        </div>
+                        <button class="btn select-option" data-weapon="bow" data-price="40">
+                            <i class="fas fa-check"></i> Wybierz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Galeria</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/banner/shooting_range1.jpg" alt="Strzelnica" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/weapons/rifle_training.jpg" alt="Szkolenie" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/banner/team_training.jpg" alt="Trening zespołowy" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/instructors/training1.jpg" alt="Instruktor" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/weapons/weapon_collection.jpg" alt="Kolekcja broni" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/banner/outdoor_training.jpg" alt="Trening na zewnątrz" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors Section -->
+    <section class="instructors" id="instructors">
+        <div class="container">
+            <h2 class="section-title">Nasi Instruktorzy</h2>
+            <div class="instructors-grid">
+                <div class="instructor-card">
+                    <div class="instructor-photo">
+                        <img src="images/instructors/jan_kowalski.jpg" alt="Jan Kowalski" loading="lazy">
+                    </div>
+                    <div class="instructor-info">
+                        <h3>Jan Kowalski</h3>
+                        <p class="specialty">Specjalista od Pistoletów i Karabinów</p>
+                        <p>Były instruktor wojskowy z 15-letnim doświadczeniem. Certyfikowany przez Krajowe Stowarzyszenie Strzeleckie.</p>
+                        <div class="instructor-city">
+                            <i class="fas fa-map-marker-alt"></i> Gdańsk, Warszawa
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="instructor-card">
+                    <div class="instructor-photo">
+                        <img src="images/instructors/anna_nowak.jpg" alt="Anna Nowak" loading="lazy">
+                    </div>
+                    <div class="instructor-info">
+                        <h3>Anna Nowak</h3>
+                        <p class="specialty">Ekspert od Strzelb i Łucznictwa</p>
+                        <p>Zawodniczka strzelectwa z wieloma tytułami krajowymi. Specjalizuje się w szkoleniu początkujących i zaawansowanych strzelców.</p>
+                        <div class="instructor-city">
+                            <i class="fas fa-map-marker-alt"></i> Wrocław, Warszawa
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="instructor-card">
+                    <div class="instructor-photo">
+                        <img src="images/instructors/michal_wisniewski.jpg" alt="Michał Wiśniewski" loading="lazy">
+                    </div>
+                    <div class="instructor-info">
+                        <h3>Michał Wiśniewski</h3>
+                        <p class="specialty">Instruktor Strzelectwa Taktycznego</p>
+                        <p>Były funkcjonariusz policji z bogatym doświadczeniem w strzelectwie taktycznym i szkoleniu z samoobrony.</p>
+                        <div class="instructor-city">
+                            <i class="fas fa-map-marker-alt"></i> Warszawa, Wrocław
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section" id="map">
+        <div class="container">
+            <h2 class="section-title">Nasze Lokalizacje</h2>
+            <div class="map-container" id="mapContainer"></div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <h2 class="section-title">Zarezerwuj Sesję Strzelecką</h2>
+            <div class="booking-form">
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">
+                                <i class="fas fa-user"></i> Imię i Nazwisko
+                            </label>
+                            <input type="text" id="name" required placeholder="Jan Kowalski">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <input type="email" id="email" required placeholder="jan@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i> Telefon
+                            </label>
+                            <input type="tel" id="phone" required placeholder="+48 123 456 789">
+                        </div>
+                        <div class="form-group">
+                            <label for="city">
+                                <i class="fas fa-city"></i> Miasto
+                            </label>
+                            <select id="city" required>
+                                <option value="gdansk">Gdańsk</option>
+                                <option value="warsaw">Warszawa</option>
+                                <option value="wroclaw">Wrocław</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="training-type">
+                            <i class="fas fa-graduation-cap"></i> Rodzaj Szkolenia
+                        </label>
+                        <select id="training-type" required>
+                            <option value="">Wybierz rodzaj szkolenia</option>
+                            <optgroup label="Gdańsk">
+                                <option value="sea-assault">Szkolenie Szturmu Morskiego (120 €)</option>
+                                <option value="vessel-defense">Obrona Statku przed Piratami (150 €)</option>
+                                <option value="police-preparation">Przygotowanie do Służby w Policji (450 €)</option>
+                                <option value="military-preparation">Przygotowanie do Służby w Armii (600 €)</option>
+                            </optgroup>
+                            <optgroup label="Warszawa">
+                                <option value="building-assault">Szturm Budynków (110 €)</option>
+                                <option value="building-securing">Zabezpieczanie Budynków (100 €)</option>
+                                <option value="bank-assault">Szturm Banku z Zakładnikami (180 €)</option>
+                                <option value="police-preparation">Przygotowanie do Służby w Policji (450 €)</option>
+                                <option value="military-preparation">Przygotowanie do Służby w Armii (600 €)</option>
+                            </optgroup>
+                            <optgroup label="Wrocław">
+                                <option value="police-sniper">Kurs Snajperski dla Policji (200 €)</option>
+                                <option value="forest-combat">Taktyka Walki w Lesie (130 €)</option>
+                                <option value="field-combat">Taktyka Walki w Polu (120 €)</option>
+                                <option value="police-preparation">Przygotowanie do Służby w Policji (450 €)</option>
+                                <option value="military-preparation">Przygotowanie do Służby w Armii (600 €)</option>
+                            </optgroup>
+                            <optgroup label="Standardowe Strzelanie">
+                                <option value="pistol">Strzelanie z Pistoletu (45 €)</option>
+                                <option value="rifle">Strzelanie z Karabinu (60 €)</option>
+                                <option value="shotgun">Strzelanie ze Strzelby (55 €)</option>
+                                <option value="bow">Łucznictwo (40 €)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">
+                                <i class="fas fa-calendar"></i> Data
+                            </label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="participants">
+                                <i class="fas fa-users"></i> Liczba Osób
+                            </label>
+                            <input type="number" id="participants" min="1" max="10" value="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="selected-info" id="selectedInfo"></div>
+                    
+                    <div class="availability-info" id="availabilityInfo"></div>
+                    
+                    <button type="button" class="btn btn-large" id="continueToPayment">
+                        <i class="fas fa-credit-card"></i> Kontynuuj do Płatności
+                    </button>
+                </form>
+
+                <!-- Payment Section -->
+                <div class="payment-section" id="paymentSection">
+                    <h3><i class="fas fa-money-check-alt"></i> Wybierz Sposób Płatności</h3>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method active" data-method="card">
+                            <i class="fas fa-credit-card"></i>
+                            <div>Karta Kredytowa</div>
+                        </div>
+                        <div class="payment-method" data-method="apple-pay">
+                            <i class="fab fa-apple-pay"></i>
+                            <div>Apple Pay</div>
+                        </div>
+                        <div class="payment-method" data-method="google-pay">
+                            <i class="fab fa-google-pay"></i>
+                            <div>Google Pay</div>
+                        </div>
+                        <div class="payment-method" data-method="installments">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>Raty</div>
+                        </div>
+                    </div>
+
+                    <div class="currency-selector">
+                        <div class="currency-option active" data-currency="EUR">
+                            <i class="fas fa-euro-sign"></i> EUR (€)
+                        </div>
+                        <div class="currency-option" data-currency="USD">
+                            <i class="fas fa-dollar-sign"></i> USD ($)
+                        </div>
+                        <div class="currency-option" data-currency="PLN">
+                            <i class="fas fa-zloty-sign"></i> PLN (zł)
+                        </div>
+                    </div>
+
+                    <div class="exchange-rate" id="exchangeRate">
+                        <i class="fas fa-exchange-alt"></i> Kurs: 1 EUR = 4.30 PLN, 1 USD = 3.95 PLN
+                    </div>
+
+                    <div class="total-amount" id="totalAmount">
+                        <i class="fas fa-receipt"></i> Do zapłaty: <span>0 €</span>
+                    </div>
+
+                    <div class="installment-options" id="installmentOptions">
+                        <h4><i class="fas fa-list-alt"></i> Opcje Ratalne:</h4>
+                        <div class="installment-option">
+                            <input type="radio" id="installment3" name="installment" value="3" checked>
+                            <label for="installment3">3 raty (0% prowizji)</label>
+                        </div>
+                        <div class="installment-option">
+                            <input type="radio" id="installment6" name="installment" value="6">
+                            <label for="installment6">6 rat (2% prowizji)</label>
+                        </div>
+                        <div class="installment-option">
+                            <input type="radio" id="installment12" name="installment" value="12">
+                            <label for="installment12">12 rat (5% prowizji)</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-large" id="payNow">
+                        <i class="fas fa-lock"></i> Zapłać Teraz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-crosshairs"></i> Precision Shot
+                    </div>
+                    <p>Profesjonalny klub strzelecki z lokalizacjami w całej Polsce.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Lokalizacje</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Gdańsk, ul. Morska 15</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Warszawa, ul. Wojskowa 32</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Wrocław, ul. Leśna 8</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Godziny Otwarcia</h4>
+                    <ul>
+                        <li>Pon-Pt: 10:00 - 22:00</li>
+                        <li>Sobota: 9:00 - 20:00</li>
+                        <li>Niedziela: 10:00 - 18:00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +48 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@precision-shot.pl</li>
+                        <li><i class="fas fa-globe"></i> www.precision-shot.pl</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    © 2024 Precision Shot Klub Strzelecki. Wszelkie prawa zastrzeżone.
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-shield-alt"></i> Polityka Prywatności</a>
+                    <a href="#"><i class="fas fa-file-contract"></i> Regulamin</a>
+                    <a href="#"><i class="fas fa-cookie-bite"></i> Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
